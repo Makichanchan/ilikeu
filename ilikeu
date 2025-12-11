@@ -1,0 +1,30 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+
+const SimpleNotification: React.FC = () => {
+  const [visible, setVisible] = useState<boolean>(true);
+
+  const spotifyURL: string = "https://open.spotify.com/track/7nbIGbDitZIYoMrMsXunAu?si=3e9019eec9cb4e85";
+
+  const handleClick = (): void => {
+    setVisible(false);
+    window.open(spotifyURL, "_blank");
+  };
+
+  return (
+    <div className="relative h-screen w-screen bg-neutral-900 flex items-center justify-center">
+      {visible && (
+        <motion.div
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="fixed bottom-5 right-5 bg-gray-800 text-white p-4 rounded-lg shadow-lg cursor-pointer w-64 border border-gray-700 flex items-center justify-center"
+          onClick={handleClick}
+        >
+          <span className="text-lg font-bold">I Like U ❤️</span>
+        </motion.div>
+      )}
+    </div>
+  );
+};
+
+export default SimpleNotification;
